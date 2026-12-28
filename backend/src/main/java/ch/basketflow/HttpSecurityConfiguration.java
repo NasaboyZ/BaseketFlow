@@ -10,9 +10,11 @@ import org.springframework.security.web.SecurityFilterChain;
 class HttpSecurityConfiguration {
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        return http.authorizeHttpRequests(auth -> auth
+        return http.csrf(csrf -> csrf.ignoringRequestMatchers("/api/v1/fulfillment/options"))
+            .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.GET, "/actuator/health", "/v3/api-docs",
-                        "/v3/api-docs/**", "/swagger-ui/**", "/api/v1/products", "/api/v1/warehouses", "/api/v1/availability").permitAll()
+                        "/v3/api-docs/**", "/swagger-ui/**", "/api/v1/products", "/api/v1/warehouses", "/api/v1/availability", "/api/v1/delivery-slots").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/fulfillment/options").permitAll()
                 .anyRequest().denyAll())
             .build();
     }

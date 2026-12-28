@@ -27,3 +27,7 @@ M0 hat ausschliesslich technischen Zustand. Die folgenden Identitäten, Beziehun
 **Kostenvorteil** Referenzkosten minus Alternativkosten. Der Kundenanteil ist begrenzt durch den positiven Vorteil mal Sharing Factor (0 bis 1), die Anreizobergrenze und die verbleibende Marge. Geschätzte Nettoeinsparung = Kostenvorteil minus ausgezahlter Anteil. BigDecimal mit expliziter Währung und Rundung. Alle Kostendaten der Studie sind simuliert.
 
 **Zeit** Technische Zeitpunkte als Instant. Fachfenster mit Europe/Zurich und eindeutigem Offset abbilden. Ungültige lokale Uhrzeiten beim Wechsel der Sommerzeit zurückweisen, doppelte lokale Uhrzeiten mit Offset unterscheiden.
+
+## Realisierte Planungsregeln M2
+
+Gleiche SKUs werden vor der Prüfung summiert. Die Prognose zieht Reservierungen und Sicherheitsbestand erst nach Addition der rechtzeitig erwarteten Eingänge ab. Dadurch kann ein Eingang zuerst einen bestehenden Fehlbestand ausgleichen. CONFIRMED bedeutet vollständige physische Deckung im Auswertungssnapshot. FORECAST kennzeichnet jede Option, für die mindestens eine Position einen geplanten Eingang benötigt. Annahmeschluss und Beginn sind getrennte Zeitpunkte. Das fiktive Referenzszenario friert die fachliche Uhr ein.

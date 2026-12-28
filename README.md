@@ -48,3 +48,15 @@ Mit vorhandenem Google Chrome kann der Browserdownload entfallen und `BROWSER_CH
 ## Bestands-API
 
 GET /api/v1/products, /api/v1/warehouses und /api/v1/availability auf Port 8080 liefern den fiktiven Katalog, die Standorte und die Bestandspositionen. P01 im Lager A hat physisch 41 Stück. Nach vier gebundenen Stück und drei Stück Sicherheit sind 34 verfügbar. Preise sind Dezimalbeträge in CHF. Reservierungen im Inventarbuch sind standortbezogene Mengenbindungen. Auftrag, Ablauf und kundenorientierte Buchung folgen in M5.
+
+## Lieferoptionen prüfen
+
+Das fiktive Szenario startet am 15. Januar 2030 um 07:00 Uhr in Europe/Zurich. Der Auswertungszeitpunkt steht in evaluatedAt. Für andere Szenarien ist die Spring-Eigenschaft basketflow.simulation.time konfigurierbar. GET /api/v1/delivery-slots liefert die geöffneten Zeitfenster mit Offset. Ob ein konkreter Korb hineinpasst, entscheidet die folgende Abfrage.
+
+```sh
+curl -fsS http://localhost:8080/api/v1/fulfillment/options \
+  -H 'Content-Type: application/json' \
+  -d '{"zone":"Z1","preferredStart":"2030-01-15T08:00:00Z","items":[{"sku":"P01","quantity":6},{"sku":"P06","quantity":2}]}'
+```
+
+A-AM deckt den gesamten Korb physisch. B-PM benötigt den geplanten Eingang IN-B-01. A-PM ist transportseitig ausgebucht. Die Antwort trennt gültige Optionen und Ablehnungen mit Slot, Grundcode und gegebenenfalls betroffener SKU. Der Aufruf reserviert keine Ressourcen. Die Postman-Collection enthält das Beispiel sowie ungültige Mengen und unbekannte Produkte.

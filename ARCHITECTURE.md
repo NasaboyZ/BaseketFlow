@@ -21,3 +21,9 @@ Das geplante Widget nutzt ausschliesslich die kundenorientierte API. Kosten, Roh
 ## Inventar ab M1
 
 Flyway verwaltet das Schema, Hibernate validiert es beim Start. Spring Data JPA liefert Katalog- und Standortprojektionen. Das Inventarbuch nutzt JdbcClient für aggregierte Mengen und PostgreSQL-Zeilensperren. Menge binden und freie Menge prüfen laufen in derselben Transaktion. Die Datenbank liegt im privaten Compose-Netz. Ein frisches Volume erhält die reproduzierbaren fiktiven Demodaten.
+
+## Planung ab M2
+
+Ein read-only PostgreSQL-Snapshot (Repeatable Read) verbindet offene Bestandspositionen, ausstehende Eingänge und Standortkapazitäten. Der Adapter lädt Slots und die angefragten SKUs mengenweise. Die frameworkfreie FulfillmentPolicy bewertet pro Slot den vollständigen Korb. Grenzen sind inklusive für die späteste ETA und exklusiv für den Bestellschluss. Überfällige, noch ausstehende Eingänge sind für die Prognose gesperrt.
+
+Kapazität wird pro Standortfenster modelliert. Eine bestellte Einheit beansprucht eine Picking-Einheit, eine vollständige Zustellung einen Transportplatz. Die Temperaturklassen am Slot begrenzen den Transport. Ein Standort bedient ausschliesslich zugeordnete Zonen. Es gibt einen deterministischen ersten Ablehnungsgrund je Slot. Optionen sind unverbindliche Bewertungen. Die begrenzte Gültigkeit verbindlich buchbarer Angebote folgt in M5.

@@ -8,6 +8,11 @@ public record Stock(long physical, long reserved, long safety) {
     }
 
     public long available() {
-        return Math.max(0, physical - reserved - safety);
+        return availableAfter(0);
+    }
+
+    public long availableAfter(long expected) {
+        if (expected < 0) throw new IllegalArgumentException("Expected quantity must be nonnegative");
+        return Math.max(0, physical + expected - reserved - safety);
     }
 }

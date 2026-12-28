@@ -9,7 +9,7 @@ description: Prüft die sichtbare Backend-Verbindung des BasketFlow Playgrounds 
 Vom Repository-Stamm aus in derselben Shell ausführen. Docker, Node 24 und lokales Chrome werden benötigt. Die zweite Compose-Instanz benutzt eigene Ports und keine Nutzerdaten. Falls der Projektname bereits belegt ist, den laufenden Test zuerst zuordnen.
 
 ```sh
-export COMPOSE_PROJECT_NAME=basketflow-verify FRONTEND_PORT=14200 BACKEND_PORT=18080
+export COMPOSE_PROJECT_NAME=basketflow-verify-$(date +%s) FRONTEND_PORT=14200 BACKEND_PORT=18080
 test -f .env || (umask 077 && openssl rand -hex 32 | sed 's/^/POSTGRES_PASSWORD=/' > .env)
 docker compose up -d --build --wait
 ```
@@ -36,7 +36,7 @@ Playwright speichert je Durchlauf den Trace unter .local/verify-evidence im Repo
 
 ## Cleanup
 
-In derselben Shell `docker compose down` und danach `unset COMPOSE_PROJECT_NAME FRONTEND_PORT BACKEND_PORT` ausführen, auch bei Testfehlern. Mit `ls .local/verify-evidence/*/trace.zip` die erhaltenen Traces überprüfen.
+Nur für das in Launch neu erzeugte Prüfprojekt in derselben Shell `docker compose down --volumes` und danach `unset COMPOSE_PROJECT_NAME FRONTEND_PORT BACKEND_PORT` ausführen, auch bei Testfehlern. Mit `ls .local/verify-evidence/*/trace.zip` die erhaltenen Traces überprüfen.
 
 ## Helpers
 

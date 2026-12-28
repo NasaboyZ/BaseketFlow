@@ -118,6 +118,118 @@
           }
         }
       ]
+    },
+    {
+      "name": "Lieferfenster",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/delivery-slots"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const response = pm.response.json();",
+              "pm.test('Lokale Fenster', () => pm.expect(response.length === 4 && response.every(s => s.slotId !== 'A-PM') && response[0].start.endsWith(\"+01:00\")).to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ganzer Warenkorb",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/fulfillment/options",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"zone\": \"Z1\",\n  \"preferredStart\": \"2030-01-15T08:00:00Z\",\n  \"items\": [\n    {\n      \"sku\": \"P01\",\n      \"quantity\": 6\n    },\n    {\n      \"sku\": \"P06\",\n      \"quantity\": 2\n    }\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const response = pm.response.json();",
+              "pm.test('Bestätigter Wunschtermin', () => pm.expect(response.options.some(o => o.slotId === 'A-AM' && o.availability === 'CONFIRMED' && o.preferred)).to.be.true);",
+              "pm.test('Alternative mit Prognose', () => pm.expect(response.options.some(o => o.slotId === 'B-PM' && o.availability === 'FORECAST' && !o.preferred)).to.be.true);",
+              "pm.test('Ausgebuchtes Fenster ausgeschlossen', () => pm.expect(response.rejections.some(r => r.slotId === 'A-PM' && r.reason === 'TRANSPORT_CAPACITY') && response.options.every(o => o.slotId !== 'A-PM')).to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fehlende SKU",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/fulfillment/options",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"zone\": \"Z1\",\n  \"preferredStart\": \"2030-01-15T08:00:00Z\",\n  \"items\": [\n    {\n      \"sku\": \"MISSING\",\n      \"quantity\": 1\n    }\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const response = pm.response.json();",
+              "pm.test('Keine Teillieferung', () => pm.expect(response.options.length === 0 && response.rejections.some(r => r.reason === 'UNKNOWN_PRODUCT' && r.sku === 'MISSING')).to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ungültige Menge",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/fulfillment/options",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"zone\": \"Z1\",\n  \"preferredStart\": \"2030-01-15T08:00:00Z\",\n  \"items\": [\n    {\n      \"sku\": \"P01\",\n      \"quantity\": 0\n    }\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "const response = pm.response.json();",
+              "pm.test('Problem Details', () => pm.expect(response.status === 400 && !!response.title).to.be.true);"
+            ]
+          }
+        }
+      ]
     }
   ]
 }
