@@ -16,7 +16,7 @@ Compose führt Core und den statischen Frontend-Server getrennt aus. Die Fachmod
 
 PostgreSQL und Flyway kommen mit dem ersten persistenten Ablauf in M1. Ab M4 soll Connect Quellereignisse mit Identität, Typ, Schemaversion, Aggregat-ID und -Version, Quelle, Zeitpunkt, Korrelations-ID und Payload liefern. Core prüft Schema und Version, erkennt Duplikate und behandelt Versionslücken vor einer Aktualisierung. Geplante Publikation über eine transaktionale Outbox mit Wiederholung und Dead Letter Topic. Reale ERP/WMS/OMS bleiben führend.
 
-Das geplante Widget nutzt ausschliesslich die kundenorientierte API. Kosten, Rohereignisse und Entscheidungsdetails gehören in autorisierte Simulationssitzungen. Der Playground ist die Demonstrationsoberfläche. Den ersten Architekturentscheid dokumentiert [ADR 0001](docs/adr/0001-foundation.md).
+Das geplante Widget nutzt ausschliesslich die kundenorientierte API. Kosten, Rohereignisse und Entscheidungsdetails gehören in autorisierte Simulationssitzungen. Der Playground ist die Demonstrationsoberfläche.
 
 ## Inventar ab M1
 

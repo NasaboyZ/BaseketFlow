@@ -8,3 +8,16 @@ test-results/
 playwright-report/
 .env
 .DS_Store
+
+# Lokale Entwicklungswerkzeuge und Arbeitsunterlagen
+.agents/
+.cursor/
+.codex/
+.docs/
+/docs/
+skills/
+skills-lock.json
+AGENTS.md
+/DOMAIN_MODEL.md
+/REQUIREMENTS.md
+/DEVELOPMENT_PLAN.md
