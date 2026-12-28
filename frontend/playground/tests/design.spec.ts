@@ -116,3 +116,31 @@ test('distinguishes unchanged and impossible baskets and recovers from timeout',
   await page.getByRole('button',{name:'Erneut versuchen'}).click();
   await expect(page.locator('#answer')).toContainText('Freitag');
 });
+
+for (const width of [1440, 768, 390, 320]) {
+  test('centres section links and loads all seven images before scrolling at ' + width, async ({page}) => {
+    await page.setViewportSize({width, height:844});
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.goto('/');
+    await expect(page.locator('#answer')).toContainText('Freitag');
+    await expect.poll(() => page.locator('main img').evaluateAll(images =>
+      images.filter(image => image instanceof HTMLImageElement && image.naturalWidth > 0).length
+    )).toBe(7);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+    const nav = page.getByRole('navigation', {name:'Hauptnavigation'});
+    const box = await nav.boundingBox();
+    expect(box).not.toBeNull();
+    expect(Math.abs(box!.x + box!.width / 2 - width / 2)).toBeLessThan(1);
+    for (const link of await nav.getByRole('link').all()) {
+      const rect = await link.boundingBox();
+      expect(rect!.height).toBe(40);
+    }
+    const project = nav.getByRole('link', {name:'Projekt'});
+    await project.click();
+    await expect(project).toHaveAttribute('aria-current','location');
+    const active = await nav.locator('.cursor').boundingBox();
+    const tab = await project.boundingBox();
+    expect(Math.abs(active!.x - tab!.x)).toBeLessThan(1);
+  });
+}

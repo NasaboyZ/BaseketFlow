@@ -194,7 +194,7 @@
       </div>
       <div class="scenes">
         <article class="scene" [class.open]="scene() === 'stock'">
-          <img src="/media/stock.webp" width="646" height="809" loading="lazy" alt="">
+          <img src="/media/stock.webp" width="646" height="809" fetchpriority="low" alt="">
           <button class="switch" [attr.aria-expanded]="scene() === 'stock'"
             (click)="scene.set(scene() === 'stock' ? '' : 'stock')"
             aria-controls="stockCopy"><span>Lagerbestand</span><i class="glass"><svg aria-hidden="true">
@@ -206,7 +206,7 @@
           </div>
         </article>
         <article class="scene" [class.open]="scene() === 'packing'">
-          <img src="/media/packing.webp" width="646" height="809" loading="lazy" alt="">
+          <img src="/media/packing.webp" width="646" height="809" fetchpriority="low" alt="">
           <button class="switch" [attr.aria-expanded]="scene() === 'packing'"
             (click)="scene.set(scene() === 'packing' ? '' : 'packing')"
             aria-controls="packingCopy"><span>Packzeit</span><i class="glass"><svg aria-hidden="true">
@@ -218,7 +218,7 @@
           </div>
         </article>
         <article class="scene" [class.open]="scene() === 'transport'">
-          <img src="/media/transport.webp" width="646" height="809" loading="lazy" alt="">
+          <img src="/media/transport.webp" width="646" height="809" fetchpriority="low" alt="">
           <button class="switch" [attr.aria-expanded]="scene() === 'transport'"
             (click)="scene.set(scene() === 'transport' ? '' : 'transport')"
             aria-controls="deliveryCopy"><span>Transport</span><i class="glass"><svg aria-hidden="true">

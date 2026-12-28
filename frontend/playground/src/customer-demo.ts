@@ -169,6 +169,7 @@ export class CustomerDemo {
     const ids = ['idee','demo','prinzip','projekt'];
     const top = (id: string) => this.host.nativeElement.querySelector('#'+id)!.getBoundingClientRect().top;
     this.paper.set(top('idee') < 225);
-    this.nav.set(ids.filter(id => top(id) <= innerHeight * 0.35).at(-1) ?? 'idee');
+    const atBottom = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight;
+    this.nav.set(atBottom ? 'projekt' : ids.filter(id => top(id) <= innerHeight * 0.35).at(-1) ?? 'idee');
   }
 }
