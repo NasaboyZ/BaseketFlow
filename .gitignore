@@ -1,0 +1,10 @@
+.local/
+.codegraph/
+node_modules/
+dist/
+target/
+.angular/
+test-results/
+playwright-report/
+.env
+.DS_Store
