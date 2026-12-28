@@ -38,11 +38,11 @@ npx playwright install chromium
 npm test
 ```
 
-Mit vorhandenem Google Chrome kann der Browserdownload entfallen und `BROWSER_CHANNEL=chrome npm test` verwendet werden. Native Backend-Tests laufen mit `mvn verify` im Backend-Ordner. Die lokale Postman-Umgebung und Collection liegen unter postman/. Der [M0-Bericht](docs/verification/M0.md) enthält die ausgeführten Prüfungen und ihre Grenzen.
+Mit vorhandenem Google Chrome kann der Browserdownload entfallen und `BROWSER_CHANNEL=chrome npm test` verwendet werden. Native Backend-Tests laufen mit `mvn verify` im Backend-Ordner. Die lokale Postman-Umgebung und Collection liegen unter postman/.
 
 ## Zusammenarbeit
 
-[Anforderungen](REQUIREMENTS.md) · [Architektur](ARCHITECTURE.md) · [Fachmodell](DOMAIN_MODEL.md) · [Meilensteine](DEVELOPMENT_PLAN.md) · [Teststrategie](TESTING_STRATEGY.md) · [Sicherheit](SECURITY.md) · [Änderungen](CHANGELOG.md)
+[Architektur](ARCHITECTURE.md) · [Teststrategie](TESTING_STRATEGY.md) · [Sicherheit](SECURITY.md) · [Änderungen](CHANGELOG.md)
 # BaseketFlow
 
 ## Bestands-API
