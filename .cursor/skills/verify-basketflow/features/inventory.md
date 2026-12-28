@@ -11,3 +11,5 @@ Den Newman-Befehl aus Drive ausführen. Erwartet werden 30 Produkte, drei Stando
 
 ## Gotchas
 Die Assertions verwenden die fiktiven Seed-Daten. Integrationstests verändern nur den Testcontainer.
+
+Im Playground unter **Lagerstandort** von A nach B wechseln. Für Äpfel wechselt die letzte Tabellenspalte von 34 auf 0 verfügbare Stück. Der Browsertest overview.spec.ts prüft diese Interaktion.

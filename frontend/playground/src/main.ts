@@ -1,21 +1,19 @@
 import { Component, inject, signal } from '@angular/core';
 import { HttpClient, provideHttpClient } from '@angular/common/http';
+import { Overview } from './overview';
 import { bootstrapApplication } from '@angular/platform-browser';
 
 @Component({
   selector: 'bf-playground',
+  imports: [Overview],
   template: `
-    <header><strong>BasketFlow</strong><span>Playground</span></header>
-    <main>
-      <h1>Systemstatus</h1>
-      <section aria-labelledby="backend">
-        <div><h2 id="backend">Backend-Verbindung</h2><code>GET /actuator/health</code></div>
-        <p role="status">{{ status() }}</p>
-        <button type="button" (click)="check()" [disabled]="status() === 'Prüfung läuft'">
-          Erneut prüfen
-        </button>
-      </section>
-    </main>
+    <header><div class="brand"><span class="mark" aria-hidden="true"></span>BasketFlow</div>
+      <span class="workspace">Playground</span>
+      <div class="connection"><span role="status">{{ status() }}</span>
+        <button (click)="check()" [disabled]="status() === 'Prüfung läuft'">Erneut prüfen</button>
+      </div>
+    </header>
+    <bf-overview />
   `
 })
 class Playground {

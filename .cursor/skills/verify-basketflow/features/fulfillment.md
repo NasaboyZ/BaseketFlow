@@ -11,3 +11,5 @@ Den Drive-Befehl aus dem Skill verwenden. Der Referenzkorb erhält A-AM als best
 
 ## Gotchas
 Die Seed-Fenster gehören zum simulierten 15. Januar 2030. Die Prüfung verspäteter Eingänge verändert die ETA in einem isolierten Integrationstest und prüft erneut die echte API. Die laufende Demo behält ihren Datenstand.
+
+Die Startseite berechnet den Beispielwarenkorb automatisch. Im Liefergebiet Z1 erscheinen eine bestätigte Lieferung und eine Prognose. Der Wechsel auf Z2 zeigt Lager Chriesital. Unter **Ausgeschlossene Fenster** stehen die fachlichen Gründe der API. Die Browserprüfung deckt die Gebietsauswahl sowie das Öffnen der Gründe bei 390 Pixel Breite ab.

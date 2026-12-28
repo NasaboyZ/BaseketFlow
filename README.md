@@ -60,3 +60,5 @@ curl -fsS http://localhost:8080/api/v1/fulfillment/options \
 ```
 
 A-AM deckt den gesamten Korb physisch. B-PM benötigt den geplanten Eingang IN-B-01. A-PM ist transportseitig ausgebucht. Die Antwort trennt gültige Optionen und Ablehnungen mit Slot, Grundcode und gegebenenfalls betroffener SKU. Der Aufruf reserviert keine Ressourcen. Die Postman-Collection enthält das Beispiel sowie ungültige Mengen und unbekannte Produkte.
+
+Die Startseite auf http://localhost:4200 zeigt die fiktiven Lagerbestände und Lieferoptionen direkt an. Im Feld **Lagerstandort** lässt sich derselbe Artikel in verschiedenen Lagern vergleichen. **Liefergebiet** berechnet die Optionen für den Beispielwarenkorb neu. Ausgeschlossene Fenster lassen sich mit ihrem Ablehnungsgrund aufklappen.

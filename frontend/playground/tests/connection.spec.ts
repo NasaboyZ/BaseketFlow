@@ -27,7 +27,7 @@ test('shows a pending check and distinguishes a non-ready service', async ({ pag
   });
   await page.goto('/');
   await expect(page.getByRole('status')).toHaveText('Prüfung läuft');
-  await expect(page.getByRole('button')).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Erneut prüfen' })).toBeDisabled();
   finish();
   await expect(page.getByRole('status')).toHaveText('Dienst nicht bereit');
 });

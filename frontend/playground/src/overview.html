@@ -1,0 +1,49 @@
+<main>
+  <div class="title"><div><p class="kicker">Lokale Simulation</p><h1>Logistikübersicht</h1></div>
+    @if (result(); as r) { <p class="scenario">Szenariozeit<br><b>{{ date(r.evaluatedAt) }} · {{ hour(r.evaluatedAt) }}</b></p> }
+  </div>
+  @if (dataset(); as data) {
+    <div class="summary">
+      <div><strong>{{ data.sites.length }}</strong> Lagerstandorte</div>
+      <div><strong>{{ data.products.length }}</strong> Produkte</div>
+      <div><strong>{{ data.slots.length }}</strong> offene Lieferfenster</div>
+    </div>
+    <div class="columns">
+      <section>
+        <h2>Lagerbestand</h2>
+        <label>Lagerstandort<select #warehouse [value]="site()" (change)="site.set(warehouse.value)">
+          @for (s of data.sites; track s.id) { <option [value]="s.id">{{ s.name }}</option> }
+        </select></label>
+        <div class="table-scroll" tabindex="0" aria-label="Bestandstabelle">
+          <table><thead><tr><th>Produkt</th><th>Physisch</th><th>Reserviert</th><th>Sicherheit</th><th>Verfügbar</th></tr></thead>
+            <tbody>@for (row of rows(); track row.sku) {
+              <tr><td><b>{{ row.product?.name ?? row.sku }}</b><small>{{ row.sku }} · {{ row.product?.category }} · {{ price.format(row.product?.priceChf ?? 0) }}</small></td>
+                <td>{{ row.stock.physical }}</td><td>{{ row.stock.reserved }}</td><td>{{ row.stock.safety }}</td><td class="available">{{ row.available }}</td></tr>
+            }</tbody></table>
+        </div>
+      </section>
+      <section class="checkout"><h2>Beispielwarenkorb</h2>
+        <ul class="basket">@for (item of items; track item.sku) { <li>{{ productName(item.sku) }} <b>{{ item.quantity }} Stück</b></li> }</ul>
+        <label>Liefergebiet<select #area [disabled]="planning()" [value]="zone()" (change)="plan(area.value)">
+          @for (z of zones(); track z) { <option [value]="z">{{ z }}</option> }
+        </select></label>
+        <h3>Lieferoptionen</h3>
+        @if (planning()) { <p>Lieferoptionen werden geprüft …</p> }
+        @if (planFailed()) { <p>Prüfung fehlgeschlagen.</p><button (click)="plan(zone())">Planung wiederholen</button> }
+        @if (result(); as r) {
+          @for (o of r.options; track o.slotId) {
+            <article><div class="option-title"><b>{{ hour(o.start) }}–{{ hour(o.end) }}</b>
+              <span class="badge" [class.forecast]="o.availability === 'FORECAST'">{{ o.availability === 'FORECAST' ? 'Prognose' : 'Bestätigt' }}</span></div>
+              <p>{{ siteName(o.warehouseId) }}</p><small>{{ date(o.start) }} · {{ o.slotId }}</small>
+              @if (o.availability === 'FORECAST') { <small>Benötigt geplanten Wareneingang</small> }
+            </article>
+          } @empty { <p>Für diesen Warenkorb ist kein Lieferfenster verfügbar.</p> }
+          @if (r.rejections.length) { <details><summary>Ausgeschlossene Fenster ({{ r.rejections.length }})</summary>
+            @for (entry of r.rejections; track entry.slotId) { <p><b>{{ entry.slotId }}</b> · {{ reasons[entry.reason] ?? entry.reason }} {{ entry.sku ? '· ' + productName(entry.sku) : '' }}</p> }
+          </details> }
+        } @else if (!zones().length) { <p>Keine offenen Lieferfenster.</p> }
+      </section>
+    </div>
+  } @else if (failed()) { <p>Die Logistikdaten konnten nicht geladen werden.</p><button (click)="load()">Daten erneut laden</button> }
+  @else { <p>Logistikdaten werden geladen …</p> }
+</main>
