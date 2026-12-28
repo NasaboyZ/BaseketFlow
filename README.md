@@ -14,7 +14,8 @@ docker compose ps
 
 | Oberfläche | Adresse |
 |---|---|
-| Playground | http://localhost:4200 |
+| Design-Demo | http://localhost:4200 |
+| Live-Playground | http://localhost:4200/playground.html |
 | Backend-Status | http://localhost:8080/actuator/health |
 | OpenAPI | http://localhost:8080/v3/api-docs |
 | Swagger UI | http://localhost:8080/swagger-ui/index.html |
@@ -61,4 +62,4 @@ curl -fsS http://localhost:8080/api/v1/fulfillment/options \
 
 A-AM deckt den gesamten Korb physisch. B-PM benötigt den geplanten Eingang IN-B-01. A-PM ist transportseitig ausgebucht. Die Antwort trennt gültige Optionen und Ablehnungen mit Slot, Grundcode und gegebenenfalls betroffener SKU. Der Aufruf reserviert keine Ressourcen. Die Postman-Collection enthält das Beispiel sowie ungültige Mengen und unbekannte Produkte.
 
-Die Startseite auf http://localhost:4200 zeigt die fiktiven Lagerbestände und Lieferoptionen direkt an. Im Feld **Lagerstandort** lässt sich derselbe Artikel in verschiedenen Lagern vergleichen. **Liefergebiet** berechnet die Optionen für den Beispielwarenkorb neu. Ausgeschlossene Fenster lassen sich mit ihrem Ablehnungsgrund aufklappen.
+Die Startseite zeigt den bereitgestellten Designexport mit zwei vorbereiteten Beispielkörben. Der Angular-Playground auf http://localhost:4200/playground.html zeigt die fiktiven Lagerbestände und Lieferoptionen direkt an. Im Feld **Lagerstandort** lässt sich derselbe Artikel in verschiedenen Lagern vergleichen. **Liefergebiet** berechnet die Optionen für den Beispielwarenkorb neu. Ausgeschlossene Fenster lassen sich mit ihrem Ablehnungsgrund aufklappen.

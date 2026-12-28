@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('checks the live backend on load and on request', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/playground.html');
   await expect(page.getByRole('status')).toHaveText('Verbunden');
   const nextCheck = page.waitForResponse(r => r.url().endsWith('/actuator/health'));
   await page.getByRole('button', { name: 'Erneut prüfen' }).click();
@@ -11,7 +11,7 @@ test('checks the live backend on load and on request', async ({ page }) => {
 
 test('shows a failed check and recovers after retry', async ({ page }) => {
   await page.route('**/actuator/health', route => route.abort());
-  await page.goto('/');
+  await page.goto('/playground.html');
   await expect(page.getByRole('status')).toHaveText('Verbindung fehlgeschlagen');
   await page.unroute('**/actuator/health');
   await page.getByRole('button', { name: 'Erneut prüfen' }).click();
@@ -25,7 +25,7 @@ test('shows a pending check and distinguishes a non-ready service', async ({ pag
     await pending;
     await route.fulfill({ json: { status: 'UNKNOWN' } });
   });
-  await page.goto('/');
+  await page.goto('/playground.html');
   await expect(page.getByRole('status')).toHaveText('Prüfung läuft');
   await expect(page.getByRole('button', { name: 'Erneut prüfen' })).toBeDisabled();
   finish();
