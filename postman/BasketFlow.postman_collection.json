@@ -1,0 +1,63 @@
+{
+  "info": {
+    "name": "BasketFlow",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Public health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/actuator/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Only aggregate status is public', () => pm.expect(pm.response.json()).to.eql({status: 'UP'}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "OpenAPI contract",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/v3/api-docs"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Health is documented', () => pm.expect(pm.response.json().paths).to.have.property('/actuator/health'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Restricted diagnostics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/actuator/env"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Access denied', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
