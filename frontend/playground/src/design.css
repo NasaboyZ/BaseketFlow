@@ -1,5 +1,5 @@
-@font-face{font-family:Inter;src:url("assets/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Fraunces;src:url("assets/fraunces-italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Inter;src:url("/assets/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url("/assets/fraunces-italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
 :root{--ink:#101c18;--pine:#104e3d;--muted:#515d59;--line:#dce3df;--wash:#f4f6f4;--edge:clamp(24px,5vw,92px);--bar:84px;--spring:cubic-bezier(.19,1.5,.43,1)}
 *{box-sizing:border-box}
 body,h1,h2,h3,p,ol{margin:0}
@@ -290,3 +290,19 @@ footer .block>div{gap:23px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(prefers-reduced-transparency:reduce){.glass{background:#243f35;backdrop-filter:none}}
+bf-delivery-widget{display:block;min-width:0}
+bf-delivery-widget>.result{height:100%}
+.cart label{display:block;margin:14px 0 4px;font-weight:550}
+.cart select{display:block;margin-top:3px;min-height:44px;max-width:100%;padding:6px 12px;font:inherit;border:1px solid #77857d;border-radius:10px;background:#fff;color:var(--ink)}
+.remove{color:var(--muted);font-size:.85rem;text-decoration:underline;min-height:28px}
+.placeholder{display:block;width:65px;height:65px;border-radius:12px;background:#dce3df;flex:none}
+.feedback button+button{margin-left:12px}
+nav a{width:25%;text-align:center;padding-inline:6px}
+nav{width:min(380px,100%)}
+nav .cursor{left:5px;width:calc((100% - 10px)/4)}
+:where(input,select):focus-visible{outline:3px solid #3479c0;outline-offset:3px}
+@media(max-width:600px){.product{gap:8px}.placeholder,.product img{width:42px;height:42px}.quantity .round{width:32px;height:36px}.digit{min-width:23px}.pair{grid-template-columns:minmax(0,1fr)}.cart .name{min-width:0;overflow-wrap:anywhere}}
+@supports not (backdrop-filter:blur(1px)){
+ .glass,.ticket.glass,.explain.glass,.tour-top{background:#243f35;color:#fff}
+ header.paper nav{background:#eaf0ec;color:var(--ink)}
+}

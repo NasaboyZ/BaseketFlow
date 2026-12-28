@@ -1,0 +1,286 @@
+<svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="logo" viewBox="0 0 40 36">
+    <path stroke-width="3.5" d="m11 13 7-9m11 9-5-9M3 13h34l-5 16a3 3 0 0 1-3 2H12M6 19h19m-22 6h16" />
+  </symbol>
+  <symbol id="play" viewBox="0 0 24 24">
+    <path d="M7 5.8v12.4a1 1 0 0 0 1.5.86l10-6.2a1 1 0 0 0 0-1.72l-10-6.2a1 1 0 0 0-1.5.86Z" fill="currentColor"
+      stroke="none" />
+  </symbol>
+  <symbol id="clock" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 2" />
+  </symbol>
+  <symbol id="truck" viewBox="0 0 24 24">
+    <path d="M2 16V6a1 1 0 0 1 1-1h11v11M2 16h2m4 0h8m4 0h2v-5l-3-3h-5" />
+    <circle cx="6" cy="17" r="2" />
+    <circle cx="18" cy="17" r="2" />
+  </symbol>
+  <symbol id="check" viewBox="0 0 24 24">
+    <path d="m5 12 4 4 10-10" />
+  </symbol>
+  <symbol id="pin" viewBox="0 0 24 24">
+    <circle cx="12" cy="10" r="2.7" />
+    <path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z" />
+  </symbol>
+  <symbol id="refresh" viewBox="0 0 24 24">
+    <path d="M3 5v6h6M3.5 11A8.5 8.5 0 1 1 6 18" />
+  </symbol>
+  <symbol id="plus" viewBox="0 0 24 24">
+    <path d="M5 12h14M12 5v14" />
+  </symbol>
+  <symbol id="minus" viewBox="0 0 24 24">
+    <path d="M5 12h14" />
+  </symbol>
+  <symbol id="cross" viewBox="0 0 24 24">
+    <path d="m6 6 12 12m0-12L6 18" />
+  </symbol>
+  <symbol id="calendar" viewBox="0 0 24 24">
+    <rect x="3" y="5" width="18" height="16" rx="3" />
+    <path d="M7 3v4m10-4v4M3 10h18m-13 5 3 2 5-4" />
+  </symbol>
+  <symbol id="info" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 11v5m0-9v.5" />
+  </symbol>
+</svg>
+<a class="skip" href="#demo">Direkt zur Demo</a>
+<header id="bar" [class.paper]="paper()">
+  <div class="navinner">
+    <a class="brand" href="#start" aria-label="BasketFlow Startseite"><svg aria-hidden="true">
+        <use href="#logo" />
+      </svg>BasketFlow</a>
+    <nav class="glass" aria-label="Hauptnavigation">
+      <span [style.transform]="'translateX(' + (['idee','demo','prinzip','projekt'].indexOf(nav()) * 100) + '%)'"
+        class="cursor" aria-hidden="true"></span>
+      <a href="#idee" [attr.aria-current]="nav() === 'idee' ? 'location' : null">Die Idee</a><a href="#demo"
+        [attr.aria-current]="nav() === 'demo' ? 'location' : null">Demo</a><a href="#prinzip"
+        [attr.aria-current]="nav() === 'prinzip' ? 'location' : null">Logistik</a><a href="#projekt"
+        [attr.aria-current]="nav() === 'projekt' ? 'location' : null">Projekt</a>
+    </nav>
+    <button #tourTop id="tourTop" [disabled]="!products().length" (click)="startTour(tourTop)" class="tour-top"><svg
+        aria-hidden="true">
+        <use href="#play" />
+      </svg>Rundgang</button>
+  </div>
+</header>
+<main>
+  <section id="start" class="hero" aria-labelledby="headline">
+    <div class="photo"><img src="/media/hero.webp" width="1902" height="827" fetchpriority="high" alt=""></div>
+    <div class="intro">
+      <h1 id="headline">Wann kommt dein<br><em>ganzer Einkauf an?</em></h1>
+      <p>BasketFlow verbindet Lager und Onlineshop. So siehst du schon im Warenkorb, was bis zu deinem Wunschtermin
+        lieferbar ist.</p>
+      <div class="actions"><a class="pill bright" href="#demo">Demo ausprobieren</a><a href="#idee"
+          class="pill glass">Warum BasketFlow?</a></div>
+    </div>
+    <div class="hero-base">
+
+      <a class="ticket glass" href="#demo">
+        <span class="ticketIcon"><svg aria-hidden="true">
+            <use href="#truck" />
+          </svg></span>
+        <span><small id="ticketLabel">Frühestes Lieferfenster</small><strong id="ticketValue">{{ earliest() ?
+            (earliest()!.availability === 'FORECAST' ? 'Voraussichtlich: ' : '') + time(earliest()!) : message()
+            }}</strong></span>
+      </a>
+    </div>
+  </section>
+  <section id="idee" class="origin block" aria-labelledby="originTitle">
+    <div>
+      <p class="origin-label">Wie die Idee entstand</p>
+      <h2 id="originTitle">Eine Flasche am Freitag<br><em>oder zwei am Samstag?</em></h2>
+    </div>
+    <div class="origin-copy">
+      <p>Beim Online-Einkaufen ist mir aufgefallen, dass ich bei der Menge oft flexibel bin. Wenn ich am Freitagabend
+        für Freunde koche, steht der Termin aber fest.</p>
+      <p>Nehmen wir an, ich lege zwei Flaschen Milch in den Warenkorb. Eine brauche ich fürs Rezept, die zweite ist für
+        den Vorrat. Wenn sich wegen dieser einen Flasche der ganze Einkauf auf Samstag verschiebt, lasse ich sie lieber
+        weg.</p>
+      <p>Deshalb habe ich mir überlegt, wie ein Onlineshop mir diese Wahl direkt im Warenkorb zeigen könnte. So ist die
+        Idee zu BasketFlow entstanden.</p>
+      <a class="inline" href="#demo">Im Warenkorb ausprobieren <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M12 4v16m-6-6 6 6 6-6" />
+        </svg></a>
+    </div>
+  </section>
+  <section id="demo" class="demo block" aria-labelledby="demoTitle">
+    <div class="section-top">
+      <div>
+        <h2 tabindex="-1" id="demoTitle">Reicht die Milch <em>für Freitag?</em></h2>
+        <p id="hint">{{ milkQuantity() === 1 ? 'Lege mit dem Plus eine zweite Flasche Milch in den Warenkorb.' : 'Ändere die Menge und vergleiche die Lieferfenster für den ganzen Einkauf.' }}</p>
+      </div>
+      <div class="tools"><button class="subtle" type="button" id="guide" #guide (click)="startTour(guide)"
+          [disabled]="!products().length" [attr.aria-expanded]="tour() !== 'off'" aria-controls="walk"><svg
+            aria-hidden="true">
+            <use href="#play" />
+          </svg>Rundgang</button>
+        <button class="subtle" type="button" id="reset" (click)="reset()" [disabled]="!products().length"><svg
+            aria-hidden="true">
+            <use href="#refresh" />
+          </svg>Zurücksetzen</button>
+      </div>
+    </div>
+    @if (tour() !== 'off') {
+    <div id="walk">
+      <div role="status" aria-live="polite">
+        @switch (tour()) {
+        @case ('start') { Ausgangskorb wird geprüft. }
+        @case ('increase') { Schritt 1 von 3 · Füge mit dem Plus eine zweite Flasche Milch hinzu. }
+        @case ('decrease') { Schritt 2 von 3 · Vergleiche den neuen Termin. Nimm die zweite Flasche mit dem Minus
+        zurück. }
+        @case ('finish') { Schritt 3 von 3 · Dein früheres Lieferfenster ist wieder verfügbar. }
+        }
+      </div>
+      @if (tour() === 'finish') { <button class="pill primary" id="next" (click)="closeTour()">Fertig</button> }
+      <button class="subtle" (click)="closeTour()">Rundgang beenden</button>
+    </div>
+    }
+    <div class="pair">
+      <section class="card cart" aria-labelledby="cartTitle">
+        <div class="cardhead">
+          <h3 id="cartTitle">Dein Warenkorb</h3><span>{{ count() }} Artikel</span>
+        </div>
+        @for (item of basket(); track item.sku) {
+        <div class="product">
+          @if (photos[item.sku] && !missingImages().includes(item.sku)) {
+          <img [src]="'/media/' + photos[item.sku] + '.webp'" alt="" width="65" height="65"
+            (error)="hideImage(item.sku)">
+          } @else { <span class="placeholder" aria-hidden="true"></span> }
+          <div class="name"><b>{{ name(item.sku) }}</b>
+            <button class="remove" [attr.aria-label]="name(item.sku) + ' entfernen'"
+              (click)="remove(item.sku)">Entfernen</button>
+          </div>
+          <div class="quantity">
+            <button class="round" [id]="item.sku === 'P16' ? 'less' : null"
+              [attr.aria-label]="name(item.sku) + ' weniger'" (click)="quantity(item.sku,-1)">−</button>
+            @for (n of [item.quantity]; track n) { <span class="digit">{{ n }}</span> }
+            <button class="round" [id]="item.sku === 'P16' ? 'more' : null" [attr.aria-label]="name(item.sku) + ' mehr'"
+              (click)="quantity(item.sku,1)">+</button>
+          </div>
+        </div>
+        }
+        @if (products().length) {
+        <label>Produkt hinzufügen
+          <select #add (change)="quantity(add.value,1); add.value=''">
+            <option value="">Produkt auswählen</option>
+            @for (p of choices(); track p.sku) { <option [value]="p.sku">{{ p.name }}</option> }
+          </select>
+        </label>
+
+        }
+        <div class="feedback">
+          <div id="summary" role="status" aria-live="polite" aria-atomic="true">
+            <strong id="answer">{{ earliest()?.availability === 'FORECAST' ? 'Voraussichtlich: ' : '' }}{{ message()
+              }}</strong>
+            <p>{{ explanation() }}</p>
+          </div>
+          @if (failed() || catalogFailed()) { <button class="inline"
+            (click)="catalogFailed() ? loadCatalog() : check()">Erneut versuchen</button> }
+          @if (undoBasket()) { <button class="inline" (click)="undo()">Rückgängig</button> }
+        </div>
+      </section>
+      <bf-delivery-widget [options]="result()?.options ?? []" [message]="message()" />
+    </div>
+    <p class="disclaimer"><svg aria-hidden="true">
+        <use href="#info" />
+      </svg>Du testest mit Beispieldaten. Es wird nichts bestellt.</p>
+  </section>
+  <section id="prinzip" class="story" aria-labelledby="storyTitle">
+    <div class="block">
+      <div class="story-intro">
+        <h2 id="storyTitle">Was steckt hinter <em>dem Termin?</em></h2>
+        <p>Für eine gemeinsame Lieferung müssen drei Dinge zusammenpassen. Öffne die Bilder und schau dir an, worauf es
+          ankommt.</p>
+      </div>
+      <div class="scenes">
+        <article class="scene" [class.open]="scene() === 'stock'">
+          <img src="/media/stock.webp" width="646" height="809" loading="lazy" alt="">
+          <button class="switch" [attr.aria-expanded]="scene() === 'stock'"
+            (click)="scene.set(scene() === 'stock' ? '' : 'stock')"
+            aria-controls="stockCopy"><span>Lagerbestand</span><i class="glass"><svg aria-hidden="true">
+                <use href="#plus" />
+              </svg></i></button>
+          <div id="stockCopy" class="explain glass" [hidden]="scene() !== 'stock'">
+            <p>Eine Flasche ist noch da. Wer zwei braucht, muss warten, bis die nächste Lieferung im Lager eintrifft.
+            </p>
+          </div>
+        </article>
+        <article class="scene" [class.open]="scene() === 'packing'">
+          <img src="/media/packing.webp" width="646" height="809" loading="lazy" alt="">
+          <button class="switch" [attr.aria-expanded]="scene() === 'packing'"
+            (click)="scene.set(scene() === 'packing' ? '' : 'packing')"
+            aria-controls="packingCopy"><span>Packzeit</span><i class="glass"><svg aria-hidden="true">
+                <use href="#plus" />
+              </svg></i></button>
+          <div id="packingCopy" class="explain glass" [hidden]="scene() !== 'packing'">
+            <p>Auch wenn alles auf Lager ist, muss das Team den Einkauf vor der Abfahrt packen können. Bei einem
+              grösseren Einkauf kann die Zeit knapp werden.</p>
+          </div>
+        </article>
+        <article class="scene" [class.open]="scene() === 'transport'">
+          <img src="/media/transport.webp" width="646" height="809" loading="lazy" alt="">
+          <button class="switch" [attr.aria-expanded]="scene() === 'transport'"
+            (click)="scene.set(scene() === 'transport' ? '' : 'transport')"
+            aria-controls="deliveryCopy"><span>Transport</span><i class="glass"><svg aria-hidden="true">
+                <use href="#plus" />
+              </svg></i></button>
+          <div id="deliveryCopy" class="explain glass" [hidden]="scene() !== 'transport'">
+            <p>Auch ein fertig gepackter Einkauf braucht einen freien Transportplatz und die passende Kühlung.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="projekt" class="about block" aria-labelledby="aboutTitle">
+    <div class="byline">
+      <h2 id="aboutTitle">Vom Lager <em>in den Shop.</em></h2>
+      <p>Mein Ziel ist eine Schnittstelle, über die ein Onlineshop für den aktuellen Warenkorb passende Lieferzeiten
+        abfragen kann. Wie der Shop diese Auswahl zeigt, entscheidet er selbst.</p>
+      <a href="https://josefleite.com/de" rel="noreferrer" target="_blank" class="inline">Zum Portfolio von Josef
+        Leite</a>
+    </div>
+    <div class="faq" id="faq">
+      <section>
+        <h3><button [attr.aria-expanded]="faq() === 'api'" (click)="faq.set(faq() === 'api' ? '' : 'api')"
+            aria-controls="api">Wie erhält der Shop die Liefertermine?<span></span></button></h3>
+        <div id="api" [inert]="faq() !== 'api'">
+          <div>
+            <p>Für den Beispielwarenkorb übermittelt die Demo Produkte und
+              Mengen über eine Schnittstelle. BasketFlow prüft für jedes Lieferfenster, ob ein einziges Lager den ganzen
+              Einkauf rechtzeitig packen und ausliefern kann.</p>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h3><button [attr.aria-expanded]="faq() === 'safe'" (click)="faq.set(faq() === 'safe' ? '' : 'safe')"
+            aria-controls="safe">Wie sicher ist der Termin?<span></span></button></h3>
+        <div id="safe" [inert]="faq() !== 'safe'">
+          <div>
+            <p>«Verfügbar» heisst, dass der Einkauf nach heutigem Stand möglich ist. «Voraussichtlich» heisst, dass noch
+              Ware eintreffen muss. Die Abfrage reserviert keinen Liefertermin.</p>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h3><button [attr.aria-expanded]="faq() === 'source'" (click)="faq.set(faq() === 'source' ? '' : 'source')"
+            aria-controls="source">Woher kommen die Daten?<span></span></button></h3>
+        <div id="source" [inert]="faq() !== 'source'">
+          <div>
+            <p>BasketFlow ist mein unabhängiges Konzept. Der lokale BasketFlow-Core prüft deinen Warenkorb mit fiktiven
+              Lagerdaten, Lieferfenstern und einer festen Szenariozeit. Es besteht keine Verbindung zu einem echten
+              Lager.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="block"><a href="#start" class="brand"><svg aria-hidden="true">
+        <use href="#logo" />
+      </svg>BasketFlow</a>
+    <div><a href="/playground.html">Lagerübersicht</a><a href="https://github.com/NasaboyZ" target="_blank"
+        rel="noreferrer">GitHub</a><a href="https://linkedin.com/in/josef-leite" target="_blank"
+        rel="noreferrer">LinkedIn</a></div>
+  </div>
+</footer>

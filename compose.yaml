@@ -15,6 +15,7 @@ services:
       retries: 20
   backend:
     environment:
+      SPRING_PROFILES_ACTIVE: demo
       SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/basketflow
       SPRING_DATASOURCE_USERNAME: basketflow
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}

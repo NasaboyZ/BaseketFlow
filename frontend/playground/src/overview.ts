@@ -1,13 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Product, Result, ShoppingApi } from './shopping-api';
 import { forkJoin } from 'rxjs';
 
-interface Product { sku: string; name: string; category: string; priceChf: number }
 interface Site { id: string; name: string }
 interface Position { warehouseId: string; sku: string; available: number; stock: { physical: number; reserved: number; safety: number } }
 interface Slot { zone: string; start: string }
-interface Option { slotId: string; warehouseId: string; start: string; end: string; availability: string }
-interface Result { options: Option[]; evaluatedAt: string; rejections: { slotId: string; reason: string; sku: string | null }[] }
 
 @Component({
   selector: 'bf-overview',
@@ -15,6 +13,7 @@ interface Result { options: Option[]; evaluatedAt: string; rejections: { slotId:
 })
 export class Overview {
   private readonly http = inject(HttpClient);
+  private readonly shopping = inject(ShoppingApi);
   private readonly api = '/api/v1';
   readonly items = [{ sku: 'P01', quantity: 6 }, { sku: 'P06', quantity: 2 }];
   readonly dataset = signal<{ products: Product[]; sites: Site[]; positions: Position[]; slots: Slot[] } | null>(null);
@@ -46,7 +45,7 @@ export class Overview {
   load() {
     this.failed.set(false);
     forkJoin({
-      products: this.http.get<Product[]>(this.api + '/products'),
+      products: this.shopping.products(),
       sites: this.http.get<Site[]>(this.api + '/warehouses'),
       positions: this.http.get<Position[]>(this.api + '/availability'),
       slots: this.http.get<Slot[]>(this.api + '/delivery-slots')
@@ -66,7 +65,7 @@ export class Overview {
     this.planning.set(true);
     this.planFailed.set(false);
     this.result.set(null);
-    this.http.post<Result>(this.api + '/fulfillment/options', { zone, items: this.items }, {timeout: 8000}).subscribe({
+    this.shopping.evaluate(zone, this.items).subscribe({
       next: result => { this.result.set(result); this.planning.set(false); },
       error: () => { this.planFailed.set(true); this.planning.set(false); }
     });

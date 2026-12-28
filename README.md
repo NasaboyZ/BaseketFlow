@@ -14,7 +14,7 @@ docker compose ps
 
 | Oberfläche | Adresse |
 |---|---|
-| Design-Demo | http://localhost:4200 |
+| Interaktive Warenkorb-Demo | http://localhost:4200 |
 | Live-Playground | http://localhost:4200/playground.html |
 | Backend-Status | http://localhost:8080/actuator/health |
 | OpenAPI | http://localhost:8080/v3/api-docs |
@@ -24,7 +24,7 @@ Der Core ist auf Port 8080 erreichbar. Die Root-Route antwortet mit 403. Der Pla
 
 ## Nativ entwickeln
 
-Backend mit JDK 25 und Maven 3.9 ausführen. Eine eigene PostgreSQL-Datenbank über SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME und SPRING_DATASOURCE_PASSWORD konfigurieren. Im Ordner backend startet `mvn spring-boot:run` den Core. Im Ordner frontend/playground mit Node 24.16+ zuerst `npm ci` und danach `npm start` ausführen. Der Entwicklungsproxy erwartet den Core auf 127.0.0.1:8080. Vor dem Wechsel von Compose zum nativen Start die belegten Ports freigeben.
+Backend mit JDK 25 und Maven 3.9 ausführen. Eine eigene PostgreSQL-Datenbank über SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME und SPRING_DATASOURCE_PASSWORD konfigurieren. Im Ordner backend startet `mvn spring-boot:run -Dspring-boot.run.profiles=demo` den Core mit den Demodaten. Im Ordner frontend/playground mit Node 24.16+ zuerst `npm ci` und danach `npm start` ausführen. Der Entwicklungsproxy erwartet den Core auf 127.0.0.1:8080. Vor dem Wechsel von Compose zum nativen Start die belegten Ports freigeben.
 
 ## Überprüfen
 
@@ -62,4 +62,14 @@ curl -fsS http://localhost:8080/api/v1/fulfillment/options \
 
 A-AM deckt den gesamten Korb physisch. B-PM benötigt den geplanten Eingang IN-B-01. A-PM ist transportseitig ausgebucht. Die Antwort trennt gültige Optionen und Ablehnungen mit Slot, Grundcode und gegebenenfalls betroffener SKU. Der Aufruf reserviert keine Ressourcen. Die Postman-Collection enthält das Beispiel sowie ungültige Mengen und unbekannte Produkte.
 
-Die Startseite zeigt den bereitgestellten Designexport mit zwei vorbereiteten Beispielkörben. Der Angular-Playground auf http://localhost:4200/playground.html zeigt die fiktiven Lagerbestände und Lieferoptionen direkt an. Im Feld **Lagerstandort** lässt sich derselbe Artikel in verschiedenen Lagern vergleichen. **Liefergebiet** berechnet die Optionen für den Beispielwarenkorb neu. Ausgeschlossene Fenster lassen sich mit ihrem Ablehnungsgrund aufklappen.
+Die Angular-Startseite fragt für jede Warenkorbänderung den Core ab. Der Angular-Playground auf http://localhost:4200/playground.html zeigt die fiktiven Lagerbestände und Lieferoptionen direkt an. Im Feld **Lagerstandort** lässt sich derselbe Artikel in verschiedenen Lagern vergleichen. **Liefergebiet** berechnet die Optionen für den Beispielwarenkorb neu. Ausgeschlossene Fenster lassen sich mit ihrem Ablehnungsgrund aufklappen.
+
+## Basler Warenkorb nachvollziehen
+
+Compose aktiviert das lokale Spring-Profil `demo`. Seine zusätzliche Flyway-Migration ergänzt die fiktiven Rispentomaten, die Basler Fenster, eine bereits bestehende Mengenbindung und einen geplanten Milcheingang. Grundlage ist die Szenariowoche des M2-Datensatzes. Ein Tageswechsel auf dem Gerät verschiebt die fachliche Uhr des Core nicht.
+
+Die Kundendemo verwendet für alle Besuche dasselbe fiktive Liefergebiet. Die M2-API erhält Gebietskennung, SKU und Menge. Sie liefert pro Slot höchstens den ersten Ablehnungsgrund. Die Anzeige nennt einen Produktengpass nur bei entsprechender SKU im Antwortfeld.
+
+Die Postman-Requests **Basel mit einer Flasche** und **Basel mit zwei Flaschen** unterscheiden sich nur in der Menge von P16. P26 ist Ruchbrot, P31 sind Rispentomaten. Ein gemeinsamer Liefertermin am Freitag fällt bei zwei Flaschen weg. Für Samstag ergibt die Prüfung eine Prognose.
+
+Der Core liefert die sieben WebP-Dateien unter `/media/{hero,milk,bread,tomatoes,stock,packing,transport}.webp` mit einer Stunde Cachezeit aus. Angular CLI und Nginx leiten diesen Pfad weiter. Die lokalen Schriften und Lizenztexte liegen unter `/assets/`. Beide Frontend-Routen verwenden denselben Angular-Einstieg.

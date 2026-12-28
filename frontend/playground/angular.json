@@ -14,9 +14,9 @@
             "browser": "src/main.ts",
             "outputPath": "dist/playground",
             "tsConfig": "tsconfig.json",
-            "index": {"input": "src/index.html", "output": "playground.html"},
+            "index": "src/index.html",
             "assets": [{"glob":"**/*","input":"public","output":"/"}],
-            "styles": ["src/styles.css"]
+            "styles": []
           }
         },
         "serve": {

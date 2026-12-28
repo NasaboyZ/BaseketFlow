@@ -73,7 +73,7 @@
             "exec": [
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const rows = pm.response.json();",
-              "pm.test('Fiktiver Produktkatalog', () => pm.expect(rows.length === 30 && rows.some(p => p.temperature === 'FROZEN') && rows[0].priceChf === 1.07).to.be.true);"
+              "pm.test('Fiktiver Produktkatalog', () => pm.expect(rows.length === 31 && rows.some(p => p.temperature === 'FROZEN') && rows[0].priceChf === 1.07).to.be.true);"
             ]
           }
         }
@@ -113,7 +113,7 @@
             "exec": [
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const rows = pm.response.json();",
-              "pm.test('Standortbestände', () => pm.expect(rows.length === 90 && rows.find(p => p.sku === 'P01' && p.warehouseId === 'A').available === 34 && rows.every(p => p.available === Math.max(0,p.stock.physical - p.stock.reserved - p.stock.safety))).to.be.true);"
+              "pm.test('Standortbestände', () => pm.expect(rows.length === 93 && rows.find(p => p.sku === 'P01' && p.warehouseId === 'A').available === 34 && rows.every(p => p.available === Math.max(0,p.stock.physical - p.stock.reserved - p.stock.safety))).to.be.true);"
             ]
           }
         }
@@ -133,7 +133,7 @@
             "exec": [
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const response = pm.response.json();",
-              "pm.test('Lokale Fenster', () => pm.expect(response.length === 4 && response.every(s => s.slotId !== 'A-PM') && response[0].start.endsWith(\"+01:00\")).to.be.true);"
+              "pm.test('Lokale Fenster', () => pm.expect(response.length === 6 && response.every(s => s.slotId !== 'A-PM') && response[0].start.endsWith(\"+01:00\")).to.be.true);"
             ]
           }
         }
@@ -226,6 +226,67 @@
               "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
               "const response = pm.response.json();",
               "pm.test('Problem Details', () => pm.expect(response.status === 400 && !!response.title).to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Basel mit einer Flasche",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/fulfillment/options",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"zone\": \"4051\",\n  \"items\": [\n    {\n      \"sku\": \"P16\",\n      \"quantity\": 1\n    },\n    {\n      \"sku\": \"P26\",\n      \"quantity\": 1\n    },\n    {\n      \"sku\": \"P31\",\n      \"quantity\": 1\n    }\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test('Frühestes Fenster', () => pm.expect(result.options[0]).to.include({slotId: 'BS-FR', availability: 'CONFIRMED'}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Basel mit zwei Flaschen",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/fulfillment/options",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"zone\": \"4051\",\n  \"items\": [\n    {\n      \"sku\": \"P16\",\n      \"quantity\": 2\n    },\n    {\n      \"sku\": \"P26\",\n      \"quantity\": 1\n    },\n    {\n      \"sku\": \"P31\",\n      \"quantity\": 1\n    }\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test('Frühestes Fenster', () => pm.expect(result.options[0]).to.include({slotId: 'BS-SA', availability: 'FORECAST'}));",
+              "pm.test('Freitag fehlt Milch', () => pm.expect(result.rejections).to.deep.include({slotId:'BS-FR',warehouseId:'B',reason:'INSUFFICIENT_STOCK',sku:'P16'}));"
             ]
           }
         }

@@ -13,8 +13,9 @@ class HttpSecurityConfiguration {
         return http.csrf(csrf -> csrf.ignoringRequestMatchers("/api/v1/fulfillment/options"))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.GET, "/actuator/health", "/v3/api-docs",
-                        "/v3/api-docs/**", "/swagger-ui/**", "/api/v1/products", "/api/v1/warehouses", "/api/v1/availability", "/api/v1/delivery-slots").permitAll()
+                        "/v3/api-docs/**", "/swagger-ui/**", "/api/v1/products", "/api/v1/warehouses", "/api/v1/availability", "/api/v1/delivery-slots", "/media/*.webp").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/v1/fulfillment/options").permitAll()
+                .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ERROR).permitAll()
                 .anyRequest().denyAll())
             .build();
     }
