@@ -20,7 +20,6 @@ export class CustomerDemo {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private request?: Subscription;
   private previousResult: Result | null = null;
-  private launcher?: HTMLElement;
 
   readonly products = signal<Product[]>([]);
   readonly catalogFailed = signal(false);
@@ -30,7 +29,6 @@ export class CustomerDemo {
   readonly message = signal('Katalog wird geladen …');
   readonly failed = signal(false);
   readonly explanation = signal('');
-  readonly tour = signal<'off'|'start'|'increase'|'decrease'|'finish'>('off');
   readonly scene = signal('stock');
   readonly faq = signal('api');
   readonly nav = signal('idee');
@@ -70,13 +68,10 @@ export class CustomerDemo {
   }
 
   remove(sku: string) {
-    this.closeTour();
     this.change(this.basket().filter(i => i.sku !== sku));
   }
 
   quantity(sku: string, delta: number) {
-    if (this.tour() !== 'off' && !(sku === milk && (
-      (delta === 1 && this.tour() === 'increase') || (delta === -1 && this.tour() === 'decrease')))) this.closeTour();
     const items = this.basket();
     const present = items.some(i => i.sku === sku);
     const changed = present ? items.map(i => i.sku === sku ? {...i, quantity: i.quantity + delta} : i)
@@ -85,7 +80,6 @@ export class CustomerDemo {
   }
 
   undo() {
-    this.closeTour();
     const previous = this.undoBasket();
     if (!previous) return;
     this.basket.set(previous);
@@ -94,7 +88,6 @@ export class CustomerDemo {
   }
 
   reset() {
-    this.tour.set('off');
     this.basket.set(initial());
     this.undoBasket.set(null);
     this.previousResult = null;
@@ -132,36 +125,9 @@ export class CustomerDemo {
             ? 'Der früheste Termin bleibt gleich.' : 'Der früheste passende Termin hat sich geändert.');
         }
         this.previousResult = result;
-        this.advanceTour();
       },
       error: () => { this.failed.set(true); this.message.set('Die Lieferprüfung ist gerade nicht erreichbar.'); }
     });
-  }
-
-  startTour(launcher: HTMLElement) {
-    this.launcher = launcher;
-    this.reset();
-    this.tour.set('start');
-    this.host.nativeElement.querySelector('#demo')?.scrollIntoView();
-  }
-
-  private advanceTour() {
-    if (this.tour() === 'off') return;
-    const quantity = this.milkQuantity();
-    const first = this.earliest();
-    if (this.tour() === 'start' && quantity === 1 && first?.availability === 'CONFIRMED') this.tour.set('increase');
-    else if (this.tour() === 'increase' && quantity === 2 && first?.availability === 'FORECAST') this.tour.set('decrease');
-    else if (this.tour() === 'decrease' && quantity === 1 && first?.availability === 'CONFIRMED') this.tour.set('finish');
-    else { this.closeTour(); return; }
-    const target = {off:'',start:'',increase:'#more',decrease:'#less',finish:'#next'}[this.tour()];
-    if (target) requestAnimationFrame(() => this.host.nativeElement.querySelector<HTMLElement>(target)?.focus());
-  }
-
-  @HostListener('document:keydown.escape')
-  closeTour() {
-    if (this.tour() === 'off') return;
-    this.tour.set('off');
-    this.launcher?.focus();
   }
 
   @HostListener('window:scroll')

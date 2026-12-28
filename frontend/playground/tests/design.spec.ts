@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 for (const width of [1440, 390]) {
-  test('whole-basket journey and accessible tour at ' + width, async ({page}) => {
+  test('whole-basket journey at ' + width, async ({page}) => {
     await page.setViewportSize({width, height: 900});
     await page.emulateMedia({reducedMotion:'reduce'});
     const writes: string[] = [];
@@ -21,19 +21,7 @@ for (const width of [1440, 390]) {
     await expect(page.locator('#ticketValue')).toHaveText(await summary.innerText());
     await page.getByRole('button',{name:'Rückgängig'}).click();
     await expect(summary).toContainText('Freitag');
-    await page.locator('#guide').focus();
-    await page.keyboard.press('Enter');
-    await expect(page.locator('#more')).toBeFocused();
-    await page.keyboard.press('Enter');
-    await expect(page.locator('#less')).toBeFocused();
-    await page.keyboard.press('Enter');
-    await expect(page.getByRole('button',{name:'Fertig'})).toBeFocused();
-    await page.keyboard.press('Enter');
-    await expect(page.locator('#guide')).toBeFocused();
-    await page.locator('#tourTop').click();
-    await expect(page.locator('#more')).toBeFocused();
-    await page.keyboard.press('Escape');
-    await expect(page.locator('#tourTop')).toBeFocused();
+    await expect(page.getByRole('button', {name: 'Rundgang', includeHidden: true})).toHaveCount(0);
     await page.getByRole('button',{name:'Woher kommen die Daten?'}).click();
     await expect(page.locator('#source')).toContainText('lokale BasketFlow-Core');
     await page.getByRole('button',{name:'Packzeit'}).click();
