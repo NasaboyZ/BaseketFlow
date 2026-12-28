@@ -12,7 +12,7 @@ class HttpSecurityConfiguration {
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http.authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.GET, "/actuator/health", "/v3/api-docs",
-                        "/v3/api-docs/**", "/swagger-ui/**").permitAll()
+                        "/v3/api-docs/**", "/swagger-ui/**", "/api/v1/products", "/api/v1/warehouses", "/api/v1/availability").permitAll()
                 .anyRequest().denyAll())
             .build();
     }

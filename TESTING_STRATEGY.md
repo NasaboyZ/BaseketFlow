@@ -2,7 +2,7 @@
 
 | Ebene | Tatsächlicher Prüfgegenstand in M0 | Ausführung |
 |---|---|---|
-| Spring-Kontext und MockMvc | Aggregierter UP-Status, keine zusätzlichen Details, gesperrte Diagnose-Route | mvn verify im Backend, auch beim Image-Build |
+| Spring-Kontext und MockMvc | Aggregierter UP-Status, keine zusätzlichen Details, gesperrte Diagnose-Route | mvn verify mit PostgreSQL-Testcontainer. Der Image-Build führt die Unit- und Architekturtests aus. |
 | HTTP-Vertrag | Laufender Core, OpenAPI-Health-Pfad und Zugriffsschutz | npm run postman im Playground |
 | Browser | Initialer Status, manuelle Prüfung mit echter Antwort, Fehler und Wiederherstellung, Ladezustand und abweichender Status | npm test im Playground |
 | Laufzeit | Docker-Bereitschaft, beide Hostports, direkter Health-Pfad und Proxy | docker compose up --build -d --wait und lokale HTTP-Aufrufe |

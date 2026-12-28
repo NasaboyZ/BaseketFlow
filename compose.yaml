@@ -1,6 +1,26 @@
 name: basketflow
 services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: basketflow
+      POSTGRES_USER: basketflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - inventory:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "basketflow", "-d", "basketflow"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
   backend:
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/basketflow
+      SPRING_DATASOURCE_USERNAME: basketflow
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    depends_on:
+      database:
+        condition: service_healthy
     build: ./backend
     ports:
       - "127.0.0.1:${BACKEND_PORT:-8080}:8080"
@@ -21,3 +41,5 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+volumes:
+  inventory:

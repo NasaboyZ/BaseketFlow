@@ -58,6 +58,66 @@
           }
         }
       ]
+    },
+    {
+      "name": "Fiktiver Produktkatalog",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/products"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const rows = pm.response.json();",
+              "pm.test('Fiktiver Produktkatalog', () => pm.expect(rows.length === 30 && rows.some(p => p.temperature === 'FROZEN') && rows[0].priceChf === 1.07).to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Drei Demolager",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/warehouses"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const rows = pm.response.json();",
+              "pm.test('Drei Demolager', () => pm.expect(rows.map(w => w.id).join(',') === 'A,B,C').to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Standortbestände",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/availability"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const rows = pm.response.json();",
+              "pm.test('Standortbestände', () => pm.expect(rows.length === 90 && rows.find(p => p.sku === 'P01' && p.warehouseId === 'A').available === 34 && rows.every(p => p.available === Math.max(0,p.stock.physical - p.stock.reserved - p.stock.safety))).to.be.true);"
+            ]
+          }
+        }
+      ]
     }
   ]
 }
